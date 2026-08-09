@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DataStudio — Analytics & Reporting Platform</title>
+<meta name="description" content="DataStudio is a lightweight analytics and reporting platform that turns raw data into clear dashboards, scheduled reports, and shareable insights for your team." />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="DataStudio — Analytics & Reporting Platform" />
+<meta property="og:description" content="Turn raw data into clear dashboards and scheduled reports your whole team can trust." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f6f8fb;
+    --ink:#0f1b2d;
+    --muted:#5b6b82;
+    --line:#e4e9f1;
+    --brand:#2f6bff;
+    --brand-dark:#1f4fd1;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(20,40,80,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px}
+  .btn{
+    display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;
+    transition:.15s ease;border:1px solid transparent;cursor:pointer
+  }
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#c9d3e2}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+  .logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--brand),#5b8bff);position:relative;flex:none}
+  .logo::after{content:"";position:absolute;inset:7px;border-radius:3px;background:#fff;opacity:.9}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:15px;font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;gap:12px;align-items:center}
+  @media(max-width:820px){.nav-links{display:none}.nav-cta .btn-ghost{display:none}}
+
+  /* Hero */
+  .hero{padding:96px 0 72px;background:radial-gradient(1000px 400px at 50% -80px,#eef3ff,transparent)}
+  .hero h1{font-size:52px;line-height:1.08;letter-spacing:-1.2px;margin:0 0 18px;max-width:760px}
+  .hero p{font-size:19px;color:var(--muted);max-width:620px;margin:0 0 30px}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);
+    background:#eaf0ff;padding:6px 12px;border-radius:999px;margin-bottom:22px;letter-spacing:.2px}
+  @media(max-width:640px){.hero h1{font-size:38px}.hero{padding:64px 0 48px}}
+
+  .mock{margin-top:56px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;background:#fff}
+  .mock-bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .mock-body{padding:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .kpi .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .kpi .val{font-size:26px;font-weight:700;margin-top:6px}
+  .kpi .trend{font-size:12px;color:#1a9d5a;margin-top:4px;font-weight:600}
+  .chart{grid-column:1/-1;height:180px;border:1px solid var(--line);border-radius:12px;
+    background:
+      linear-gradient(0deg,rgba(47,107,255,.10),transparent 60%),
+      repeating-linear-gradient(90deg,transparent,transparent 79px,var(--line) 79px,var(--line) 80px);
+    position:relative;overflow:hidden}
+  .chart svg{position:absolute;inset:0;width:100%;height:100%}
+  @media(max-width:640px){.mock-body{grid-template-columns:repeat(2,1fr)}}
+
+  /* Sections */
+  section{padding:84px 0}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 52px}
+  .section-head h2{font-size:34px;letter-spacing:-.6px;margin:0 0 12px}
+  .section-head p{color:var(--muted);font-size:17px;margin:0}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff;transition:.15s}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .card .ico{width:42px;height:42px;border-radius:10px;background:#eaf0ff;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+
+  .alt{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* Pricing */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .price{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:#fff;display:flex;flex-direction:column}
+  .price.featured{border-color:var(--brand);box-shadow:0 12px 34px rgba(47,107,255,.16);position:relative}
+  .price.featured .tag{position:absolute;top:-12px;left:30px;background:var(--brand);color:#fff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px}
+  .price h3{margin:0 0 4px;font-size:18px}
+  .price .amt{font-size:40px;font-weight:800;letter-spacing:-1px;margin:14px 0 2px}
+  .price .amt span{font-size:15px;font-weight:500;color:var(--muted)}
+  .price ul{list-style:none;padding:0;margin:20px 0 26px;flex:1}
+  .price li{padding:8px 0;color:var(--muted);font-size:15px;border-bottom:1px solid var(--line);display:flex;gap:10px}
+  .price li::before{content:"✓";color:var(--brand);font-weight:700}
+  @media(max-width:820px){.prices{grid-template-columns:1fr}}
+
+  /* CTA */
+  .cta-band{text-align:center;padding:72px 24px;border-radius:20px;background:linear-gradient(135deg,#1f4fd1,#2f6bff);color:#fff;margin:0 auto}
+  .cta-band h2{font-size:32px;margin:0 0 12px;letter-spacing:-.5px}
+  .cta-band p{opacity:.9;margin:0 0 26px;font-size:17px}
+  .cta-band .btn-primary{background:#fff;color:var(--brand)}
+  .cta-band .btn-primary:hover{background:#eef3ff}
+
+  /* Footer */
+  footer{padding:56px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot .brand{color:var(--ink)}
+  .foot-links{display:flex;gap:26px;flex-wrap:wrap}
+  .foot-links a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand"><span class="logo"></span> DataStudio</div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Sign in</a>
+      <a href="#contact" class="btn btn-primary">Request a demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Analytics that your whole team can read</span>
+      <h1>Turn raw data into dashboards and reports people actually trust.</h1>
+      <p>DataStudio connects your sources, builds clean dashboards, and sends scheduled reports automatically — no spreadsheets, no data team required.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-primary">Request a demo</a>
+        <a href="#features" class="btn btn-ghost">See how it works</a>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar">
+          <span class="dot" style="background:#ff5f57"></span>
+          <span class="dot" style="background:#febc2e"></span>
+          <span class="dot" style="background:#28c840"></span>
+        </div>
+        <div class="mock-body">
+          <div class="kpi"><div class="label">Active users</div><div class="val">18,420</div><div class="trend">▲ 12.4%</div></div>
+          <div class="kpi"><div class="label">Revenue</div><div class="val">$94.7k</div><div class="trend">▲ 8.1%</div></div>
+          <div class="kpi"><div class="label">Conversion</div><div class="val">3.9%</div><div class="trend">▲ 0.6pt</div></div>
+          <div class="kpi"><div class="label">Churn</div><div class="val">1.2%</div><div class="trend" style="color:#c0392b">▼ 0.3pt</div></div>
+          <div class="chart">
+            <svg viewBox="0 0 800 180" preserveAspectRatio="none">
+              <polyline fill="none" stroke="#2f6bff" stroke-width="3"
+                points="0,140 80,120 160,132 240,96 320,104 400,70 480,84 560,48 640,60 720,30 800,44"/>
+              <polygon fill="rgba(47,107,255,.10)"
+                points="0,140 80,120 160,132 240,96 320,104 400,70 480,84 560,48 640,60 720,30 800,44 800,180 0,180"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Everything you need to report on your business</h2>
+        <p>From connection to delivery, DataStudio handles the whole reporting workflow so your team can focus on decisions.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="ico">📊</div>
+          <h3>Live dashboards</h3>
+          <p>Build dashboards with drag-and-drop widgets and share them with a link. Data refreshes automatically in the background.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔌</div>
+          <h3>50+ connectors</h3>
+          <p>Pull data from databases, warehouses, and popular SaaS tools. New sources land in minutes, not weeks.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📨</div>
+          <h3>Scheduled reports</h3>
+          <p>Deliver PDF or email summaries daily, weekly, or monthly — straight to the people who need them.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔒</div>
+          <h3>Role-based access</h3>
+          <p>Fine-grained permissions keep sensitive metrics visible only to the right teams and stakeholders.</p>
+        </div>
+        <div class="card">
+          <div class="ico">⚡</div>
+          <h3>Fast by default</h3>
+          <p>A query engine tuned for interactive analytics keeps dashboards responsive even on large datasets.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🧩</div>
+          <h3>Embeddable</h3>
+          <p>Drop dashboards into your own product or internal portal with a single embed snippet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Up and running in three steps</h2>
+        <p>No migration project, no long onboarding. Connect, build, and share.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="ico">1️⃣</div>
+          <h3>Connect your data</h3>
+          <p>Securely link your warehouse or apps with read-only credentials. Setup takes a few minutes.</p>
+        </div>
+        <div class="card">
+          <div class="ico">2️⃣</div>
+          <h3>Build your view</h3>
+          <p>Assemble metrics into dashboards using ready-made templates or a blank canvas.</p>
+        </div>
+        <div class="card">
+          <div class="ico">3️⃣</div>
+          <h3>Share & schedule</h3>
+          <p>Invite your team, set permissions, and automate the reports that used to eat your Mondays.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Simple, predictable pricing</h2>
+        <p>Start free, upgrade when your team grows. No hidden fees.</p>
+      </div>
+      <div class="prices">
+        <div class="price">
+          <h3>Starter</h3>
+          <div class="amt">$0<span>/mo</span></div>
+          <ul>
+            <li>1 workspace</li>
+            <li>3 dashboards</li>
+            <li>2 connectors</li>
+            <li>Community support</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Get started</a>
+        </div>
+        <div class="price featured">
+          <span class="tag">Most popular</span>
+          <h3>Team</h3>
+          <div class="amt">$49<span>/mo</span></div>
+          <ul>
+            <li>Unlimited dashboards</li>
+            <li>25 connectors</li>
+            <li>Scheduled reports</li>
+            <li>Role-based access</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Request a demo</a>
+        </div>
+        <div class="price">
+          <h3>Enterprise</h3>
+          <div class="amt">Custom</div>
+          <ul>
+            <li>SSO & audit logs</li>
+            <li>Dedicated instance</li>
+            <li>Custom connectors</li>
+            <li>SLA & onboarding</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Contact sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta-band">
+        <h2>See DataStudio on your own data</h2>
+        <p>Book a 20-minute walkthrough and we'll set up a sample dashboard with you.</p>
+        <a href="mailto:hello@datastudio-io.com" class="btn btn-primary">Request a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <div>
+      <div class="brand"><span class="logo"></span> DataStudio</div>
+      <p style="margin:12px 0 0;max-width:320px">Analytics and reporting for teams that want answers without the spreadsheet grind.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:hello@datastudio-io.com">hello@datastudio-io.com</a>
+    </div>
+  </div>
+  <div class="container" style="margin-top:28px">© 2026 DataStudio. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
